@@ -102,7 +102,7 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 ## 四、联系我们
 
 <span style="float:left;">
-![钉钉群名片](./img/dingding_card.png)
+<img src="./img/dingding_card.png"/>
 </span>
 
 <div style="float:right;width:50%;font-size:1.3em;">
