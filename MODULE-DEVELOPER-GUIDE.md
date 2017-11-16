@@ -421,6 +421,10 @@ java.lang.IllegalStateException
   2017-02-27 21:51:39
   ```  
 
+### 如何调试模块
+
+如何调试这一类的程序代码，可以参考GREYS项目中的一个ISSUES：[怎么调试啊？](https://github.com/oldmanpushcart/greys-anatomy/issues/96)
+
 ### 小结
 
 在这个教程中给大家演示了如何利用沙箱的模块改变了原有方法的执行流程，这里涉及到了沙箱最核心的类`ModuleEventWatcher`，这个类的实现可以通过`@Resource`注释注入进来。
