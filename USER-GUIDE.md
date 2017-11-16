@@ -13,9 +13,9 @@
   
 - **本地安装**
 
-  - 首先需要**[下载](./release/sandbox-stable-bin.zip)**最新稳定版本
+  - 首先需要[**下载**](./release/sandbox-stable-bin.zip)最新稳定版本
   
-  - 下载完成并解压之后，在sandbox目录下执行安装脚本**<span style="color:#9E0000">./sandbox/install-local.sh</span>**，并指定沙箱的安装目录。如若不指定，默认的安装目录是**<span style="color:#9E0000">${HOME}/.opt</span>**
+  - 下载完成并解压之后，在sandbox目录下执行安装脚本<span style="color:#9E0000">**./sandbox/install-local.sh**</span>，并指定沙箱的安装目录。如若不指定，默认的安装目录是<span style="color:#9E0000">**${HOME}/.opt**</span>
 
      ```shell
      cd sandbox
@@ -69,7 +69,7 @@
 - **AGENT方式启动**  
   有些时候我们需要沙箱工作在应用代码加载之前，或者一次性渲染大量的类、加载大量的模块。这就需要启用到AGENT的启动方式，此时如果用ATTACH方式加载，可能会引起目标JVM的卡顿或停顿（GC）
   
-  假设SANDBOX被安装在了**<span style="color:#9E0000">/Users/luanjia/.opt/sandbox</span>**，需要在JVM启动参数中增加上
+  假设SANDBOX被安装在了<span style="color:#9E0000">**/Users/luanjia/.opt/sandbox**</span>，需要在JVM启动参数中增加上
   
   ```shell
   -javaagent:/Users/luanjia/.opt/sandbox/lib/sandbox-agent.jar
@@ -105,22 +105,22 @@
 
 - **关键文件说明**
 
-  - **<span style="color:#9E0000">./sandbox/bin/sandbox.sh</span>**  
+  - <span style="color:#9E0000">**./sandbox/bin/sandbox.sh**</span>  
     沙箱的客户端脚本，用于启动、管理沙箱
     
-  - **<span style="color:#9E0000">./sandbox/cfg/</span>**    
+  - <span style="color:#9E0000">**./sandbox/cfg/**</span>    
     沙箱配置文件存放目录，里面存放了沙箱的所有配置文件
     
-     - **<span style="color:#9E0000">./sandbox/cfg/version</span>**  
+     - <span style="color:#9E0000">**./sandbox/cfg/version**</span>  
        存放沙箱容器的版本号，当你不确定当前容器的版本的时候可以通过这个文件进行核对
      
-     - **<span style="color:#9E0000">./sandbox/cfg/sandbox.properties</span>**  
+     - <span style="color:#9E0000">**./sandbox/cfg/sandbox.properties**</span>  
        存放沙箱容器的配置信息，配置文件只会在沙箱容器启动的时候加载一次。他的详细配置解释可以单独见**[配置文件解释](#配置文件解释)**
      
-     - **<span style="color:#9E0000">./sandbox/cfg/sandbox-logback.xml</span>**  
+     - <span style="color:#9E0000">**./sandbox/cfg/sandbox-logback.xml**</span>  
        沙箱容器选用**[Logback](https://logback.qos.ch)**作为他的日志框架，所以这里开放日志配置文件允许进行个性化的日志配置
 
-  - **<span style="color:#9E0000">./sandbox/lib/</span>**    
+  - <span style="color:#9E0000">**./sandbox/lib/**</span>    
     沙箱主程序的库包目录，这里存放的是沙箱工程的主程序，不能随意的删除、改名和移动！
     
      |文件名|作用说明|
@@ -131,26 +131,26 @@
 
 ### 日志目录结构
 
-沙箱采用的是Logback日志组件来完成日志记录，日志文件默认写入到**<span style="color:#9E0000">${HOME}/logs/sandbox/sandbox.log</span>**文件中，如果你有需要也可以通过调整sandbox-logback.xml文件进行修改日志输出配置。
+沙箱采用的是Logback日志组件来完成日志记录，日志文件默认写入到<span style="color:#9E0000">**${HOME}/logs/sandbox/sandbox.log**</span>文件中，如果你有需要也可以通过调整sandbox-logback.xml文件进行修改日志输出配置。
 
 ### 运行时文件
 
-沙箱启动后将会创建一个隐藏文件**<span style="color:#9E0000">${HOME}/.sandbox.token**，这个文件将完成目标JVM进程和沙箱客户端进程一些信息的交互
+沙箱启动后将会创建一个隐藏文件<span style="color:#9E0000">**${HOME}/.sandbox.token**，这个文件将完成目标JVM进程和沙箱客户端进程一些信息的交互
 
 
 ### 沙箱的模块目录
 
 沙箱拥有两个加载模块的目录，用途各自不一
 
-- **<span style="color:#9E0000">./sandbox/module/</span>**    
+- <span style="color:#9E0000">**./sandbox/module/**</span>    
 
-  沙箱系统模块目录，由配置项**<span style="color:#00008D">system_module</span>**进行定义。用于存放沙箱通用的管理模块，比如用于沙箱模块管理功能的module-mgr模块，未来的模块运行质量监控模块、安全校验模块也都将存放在此处，跟随沙箱的发布而分发。
+  沙箱系统模块目录，由配置项<span style="color:#00008D">**system_module**</span>进行定义。用于存放沙箱通用的管理模块，比如用于沙箱模块管理功能的module-mgr模块，未来的模块运行质量监控模块、安全校验模块也都将存放在此处，跟随沙箱的发布而分发。
 
   系统模块不受**刷新**、**强制刷新**功能的影响，只有**容器重置**能让沙箱重新加载系统模块目录下的所有模块。
 
-- **<span style="color:#9E0000">${HOME}/.sandbox-module/</span>**
+- <span style="color:#9E0000">**${HOME}/.sandbox-module/**</span>
 
-  沙箱用户模块目录，由配置项**<span style="color:#00008D">user_module</span>**进行定义。一般用于存放用户自研的模块。自研的模块经常要面临频繁的版本升级工作，当需要进行模块动态热插拔替换的时候，可以通过刷新或强刷新来完成重新加载。
+  沙箱用户模块目录，由配置项<span style="color:#00008D">**user_module**</span>进行定义。一般用于存放用户自研的模块。自研的模块经常要面临频繁的版本升级工作，当需要进行模块动态热插拔替换的时候，可以通过刷新或强刷新来完成重新加载。
 
 ### 沙箱模块
 
@@ -193,7 +193,7 @@
 
 #### 重点配置解释
 
-- **<span style="color:#00008D">user_module</span>**
+- <span style="color:#00008D">**user_module**</span>
 
   用户模块本地路径是一个多值通配符表达式，如果用户模块散落在本地多个不同的路径下，可以通过配置多个路径（`;`分割），亦或者可以配置通配符表达式。
   
@@ -211,14 +211,14 @@
   ```
   
   - **使用多值配置：`;`分割**  
-    **<span style="color:#00008D">user_module</span>**=/home/upload/logging/jvm-sandbox-module/logging-module.jar;/home/upload/greys/jvm-sandbox-module/greys-module.jar;/home/upload/mkagent/jvm-sandbox-module/mkagent.jar;
+    <span style="color:#00008D">**user_module**</span>=/home/upload/logging/jvm-sandbox-module/logging-module.jar;/home/upload/greys/jvm-sandbox-module/greys-module.jar;/home/upload/mkagent/jvm-sandbox-module/mkagent.jar;
   
   - **使用通配符配置**  
-    **<span style="color:#00008D">user_module</span>**=/home/upload/\*/jvm-sandbox-module/\*.jar
+    <span style="color:#00008D">**user_module**</span>=/home/upload/\*/jvm-sandbox-module/\*.jar
   
   以上两种配置都可以正确匹配到所期望三个模块的路径  
 
-- **<span style="color:#00008D">unsafe.enable</span>**
+- <span style="color:#00008D">**unsafe.enable**</span>
   
   控制容器是否能让模块增强JDK自带的类，默认值为`FALSE`，即不允许增强JDK自带的类。但实际配置中，在自带的配置文件里，我主动将值配置为`TRUE`，将这个控制权交给USER_MODULE进行控制。
 
@@ -227,7 +227,7 @@
   |**TRUE**|允许增强JDK自带类|
   |**FALSE**|不允许增强JDK自带类|
 
-- **<span style="color:#00008D">event.pool.enable</span>**
+- <span style="color:#00008D">**event.pool.enable**</span>
 
   控制容器是否启用事件对象池，启用对象池之后，容器将会占用一定的持久代内存，但换来的是新生代压力的降低和整体性能吞吐的提升。
   
