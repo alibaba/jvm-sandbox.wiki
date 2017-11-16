@@ -82,6 +82,58 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 
 ![沙箱类隔离策略](./img/Sandbox_isolation_strategy.png)
 
+#### 隔离和通讯
+
+- **隔离**
+
+  - 沙箱通过自定义的SandboxClassLoader破坏了双亲委派的约定，实现了和观察应用的类隔离。所以不用担心加载沙箱会引起应用的类污染、冲突。
+
+  - 沙箱各模块之间类通过ModuleClassLoader实现了各自的独立，达到模块之间、模块和沙箱之间、模块和应用之间互不干扰。
+
+- **通讯**
+
+  - 通过向Bootstrap ClassLoader中注入Spy类，完成观察应用与JVM-Sandbox的通讯
+  - 沙箱容器会将事件分发给各个Module，完成容器与Module之间的通讯
+
+  ![JVM-SANDBOX-CLASSLOADER](./img/JVM-SANDBOX-CLASSLOADER.jpg)
+
+#### 字节码动态编织
+
+- **动态插拔**
+- **字节码编织**
+
+  - 插入Spy类到字节码中，Spy方法中反射调用JVM-Sandbox的方法。以BeforeEvent为例，进行代码编织展示。
+  
+      ```java
+      public int add(int a, int b) {
+        try {
+
+            // 这里开始产生BEFORE事件
+            Object[] argumentArray = new Object[]{a,b};
+        Spy.Ret retOnBefore = Spy.onBefore(10001, "com.taobao.test.MyTest", "add", this, argumentArray);
+
+            // 这里完成参数替换
+            a = argumentArray[0];
+            b = argumentArray[1];
+
+            // 这里对BEFORE事件的回馈作出响应
+            if( retOnBefore.state == I_RETURN ) {
+                return (int)retOnBefore.object;
+            } else if( retOnBefore.state == I_THROWS ) {
+              throws (Throwable)retOnBefore.object;
+            }
+            // ------ 到此BEFORE事件产生和处理完成
+
+            Object r = sum(a,b);
+            ...
+
+      }
+      ```
+  
+  - 编织完成后，整个代码执行流程将会变成为
+  
+      ![编织后代码执行流程](./img/BYTECODE-FLOW.jpg)
+
 #### JVM沙箱整体架构
 
 沙箱一共由三大核心功能组件构成
