@@ -93,7 +93,7 @@ public abstract class Clock {
         }
 
     }
-```
+  ```
 
   运行起来能每隔一秒进行一次报时
   
@@ -129,22 +129,22 @@ public abstract class Clock {
   运行起来后每隔十秒报时的时候就会报错
 
   ```
-java.lang.IllegalStateException
+  java.lang.IllegalStateException
         at Clock$BrokenClock.checkState(Clock.java:77)
         at Clock.report(Clock.java:40)
         at Clock.loopReport(Clock.java:50)
         at Clock.main(Clock.java:94)
-java.lang.IllegalStateException
+  java.lang.IllegalStateException
         at Clock$BrokenClock.checkState(Clock.java:77)
         at Clock.report(Clock.java:40)
         at Clock.loopReport(Clock.java:50)
         at Clock.main(Clock.java:94)
-java.lang.IllegalStateException
+  java.lang.IllegalStateException
         at Clock$BrokenClock.checkState(Clock.java:77)
         at Clock.report(Clock.java:40)
         at Clock.loopReport(Clock.java:50)
         at Clock.main(Clock.java:94)
-java.lang.IllegalStateException
+  java.lang.IllegalStateException
         at Clock$BrokenClock.checkState(Clock.java:77)
         at Clock.report(Clock.java:40)
         at Clock.loopReport(Clock.java:50)
@@ -284,8 +284,8 @@ public class BrokenClockTinkerModule implements Module {
     ```
     ./sandbox.sh -p 64229 -l
     module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
-info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
-broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
+    info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
+    broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
     ```
     
     可以看到`broken-clock-tinker`模块已经正确被沙箱所加载
