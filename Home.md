@@ -71,7 +71,7 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 
 各模块之间类通过ModuleClassLoader实现了各自的独立，达到模块之间、模块和沙箱之间、模块和应用之间互不干扰。
 
-![沙箱类隔离策略](./img/沙箱类隔离策略.png)
+![沙箱类隔离策略](./img/Sandbox_isolation_strategy.png)
 
 #### JVM沙箱整体架构
 
@@ -88,7 +88,7 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 
 沙箱的底层提供了一个HTTP-SERVER(Jetty实现)，通过HTTP协议完成sandbox.sh和沙箱的控制交互，同时也给各个模块提供了基于HttpServlet和WebSocket规范的API，各模块可以复用沙箱完成各自模块的控制与交互。
 
-![整体架构](./img/整体架构.png)
+![整体架构](./img/architecture.png)
 
 
 ## 三、关联文档
@@ -102,7 +102,7 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 ## 四、联系我们
 
 <span style="float:left;">
-![钉钉群名片](./img/钉钉群名片.png)
+![钉钉群名片](./img/dingding_card.png)
 </span>
 
 <div style="float:right;width:50%;font-size:1.3em;">
