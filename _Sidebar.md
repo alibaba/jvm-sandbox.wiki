@@ -1,1 +1,1 @@
-![LOGO](./img/ICON.png)
+![LOGO](./img/dingding_card.png)
