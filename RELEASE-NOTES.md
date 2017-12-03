@@ -20,7 +20,7 @@
 
 ### 最新版本
 
-- **沙箱容器**：[**0.0.1.c**](./releases/0.0.1.c/sandbox-0.0.1.c-bin.zip)
+- **沙箱容器**：[**0.0.1.c**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.0.1.c-bin.zip)
 - **API**
 
   |GROUP-ID|ARTIFACT-ID|VERSION|
