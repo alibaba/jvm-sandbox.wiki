@@ -1,6 +1,6 @@
 ## 发布日志
 
-### 版本号说明
+### 版本号声明
 
 **`主版本`**.**`大版本`**.**`小版本`**.**`漏洞修复`**
 
@@ -16,15 +16,74 @@
 - **漏洞修复**  
   对现有版本进行漏洞修复和增强
 
-主版本、大版本、之间不做任何向下兼容的承诺，即0.1版本的Client不保证一定能正常访问1.0版本的Server；小版本不兼容的版本会在版本升级中指出；漏洞修复保证向下兼容。
+### 版本号兼容性声明
+
+- 整个沙箱容器的兼容性说明大概分为四大类
+
+  1. **热升级兼容性**  
+     > 由于沙箱容器有热升级功能，你可以使用`-S`命令关闭一个沙箱容器，重新启动一个新容器版本。实现不重启JVM的情况下完成沙箱容器的热升级。
+   
+
+  1. **客户端与服务端兼容性**  
+     > 沙箱是经典的C/S架构，通讯协议采用HTTP，沙箱容器作为服务端，操作脚本（sandbox.sh）作为客户端，通过服务端暴露的RESTFUL-api完成操作。
+
+  1. **命令兼容性**  
+     > 沙箱容器在不断的演进过程中，会完善的容器管理的命令，每次升级考虑到用户对命令的理解习惯。
+   
+  1. **API兼容性**  
+     > 正式发布到MAVEN中央仓库的API，每次升级需要考虑升级之后的兼容情况。
+
+- 整体兼容性
+
+  - **不兼容**：默认当成无法兼容处理，每次升级主版本之前一定要经过充分的测试
+  - **不承诺**：默认可以当成兼容处理，如若升级时出现无法向下兼容的点会在升级文档中给出
+  - **兼容**：君子一诺，驷马难追！
+
+  ||主版本|大版本|小版本|修复版本|
+  |---|:---:|:---:|:---:|:---:|
+  |**API兼容性-编译**|不承诺|兼容|兼容|兼容|
+  |**API兼容性-功能**|不承诺|不承诺|兼容|兼容|
+  |**容器热升级兼容性**|不兼容|不承诺|兼容|兼容|
+  |**C/S兼容性**|不兼容|不承诺|不承诺|兼容|
+  |**命令兼容性**|不兼容|不承诺|不承诺|兼容|
+
 
 ### 最新版本
 
-- **沙箱容器**：[**0.0.1.c**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.0.1.c-bin.zip)
-- **API**
+- [**0.1.0.0**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.0-bin.zip)
 
-  |GROUP-ID|ARTIFACT-ID|VERSION|
-  |---|---|---|
-  |com.alibaba.jvm.sandbox|sandbox-api|1.0.9|
-  |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.1|
-  |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.1|
+  > 沙箱容器大版本号升级，支持单JVM多命名空间部署功能
+
+  - **功能特性**
+
+     1. **支持单JVM多命名空间部署，不同命名空间下的沙箱容器将会独立运作**
+     1. `@Http`注解支持通配符表达式
+     1. 修复在JDK9下运行报错的问题
+
+  - **API**
+
+     |GROUP-ID|ARTIFACT-ID|VERSION|
+     |---|---|---|
+     |com.alibaba.jvm.sandbox|sandbox-api|1.0.9|
+     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.2|
+     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.1|
+
+### 历史版本
+
+- [**0.0.1.c**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.0.1.c-bin.zip)
+
+  > 沙箱容器第一次正式发布，实现所有核心功能
+
+  - **功能特性**
+
+    1. 第一个正式版本，实现了所有核心功能，并经过了阿里内部大规模部署验证
+    1. 正式支持`-S`参数，允许关闭和热更新容器（受版本号约束）
+    1. 正式向maven中央仓库提交API
+
+  - **API**
+
+    |GROUP-ID|ARTIFACT-ID|VERSION|
+    |---|---|---|
+    |com.alibaba.jvm.sandbox|sandbox-api|1.0.9|
+    |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.1|
+    |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.1|
