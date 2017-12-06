@@ -50,7 +50,7 @@
 
 ### 最新版本
 
-- [**0.1.0.0**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.0-bin.zip)
+- [**0.1.0.1**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.1-bin.zip)
 
   > 沙箱容器大版本号升级，支持单JVM多命名空间部署功能
 
@@ -66,6 +66,12 @@
      |---|---|
      |容器热升级兼容性|不兼容|
      |C/S兼容性|不兼容|
+
+  - **小版本更新**
+
+    - **0.1.0.1**
+      1. 【修复】：引用了`1.3.1`版本的javax.annotations-api，这个版本是在1.8的环境下编译的，会导致使用时候出现版本错误，应该降低为`1.2`
+      1. 【修复】：沙箱容器没有做到模块在做字节码增强时，能增强到自己所生成的子ClassLoader所加载的类问题
 
   - **API**
 
