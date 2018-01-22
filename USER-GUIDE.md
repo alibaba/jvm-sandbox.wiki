@@ -13,7 +13,7 @@
   
 - **本地安装**
 
-  - 首先需要[**下载**](./release/sandbox-stable-bin.zip)最新稳定版本
+  - 首先需要[**下载**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip)最新稳定版本
   
   - 下载完成并解压之后，在sandbox目录下执行安装脚本<span style="color:#9E0000">**./sandbox/install-local.sh**</span>，并指定沙箱的安装目录。如若不指定，默认的安装目录是<span style="color:#9E0000">**${HOME}/.opt**</span>
 
