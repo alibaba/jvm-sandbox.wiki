@@ -282,7 +282,12 @@ public class BrokenClockTinkerModule implements Module {
 1. 启动沙箱
 
     ```
-    ./sandbox.sh -p 64229 -l
+    # 尚未启动执行：
+    ./sandbox.sh -p 64229
+    
+    # 已经启动执行强制刷新：
+    ./sandbox.sh -p 64229 -F
+
     module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
     info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
     broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
