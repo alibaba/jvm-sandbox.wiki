@@ -5,6 +5,8 @@
 我们定义了一个抽象类的钟，期望可以实现每隔一定的时间进行报时。
 
 ```java
+package com.taobao.demo;
+
 /**
  * 报时的钟
  */
@@ -337,7 +339,7 @@ public void repairDelay() {
     moduleEventWatcher.watch(
 
             // 匹配到Clock$BrokenClock#checkState()
-            new NameRegexFilter("Clock\\$BrokenClock", "delay"),
+            new NameRegexFilter("com\\.taobao\\.demo\\.Clock\\$BrokenClock", "delay"),
 
             // 监听THROWS事件并且改变原有方法抛出异常为正常返回
             new EventListener() {
