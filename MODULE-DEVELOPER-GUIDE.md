@@ -212,7 +212,7 @@ public class BrokenClockTinkerModule implements Module {
         moduleEventWatcher.watch(
 
                 // 匹配到Clock$BrokenClock#checkState()
-                new NameRegexFilter("Clock\\$BrokenClock", "checkState"),
+                new NameRegexFilter("com\\.taobao\\.demo\\.Clock\\$BrokenClock", "checkState"),
 
                 // 监听THROWS事件并且改变原有方法抛出异常为正常返回
                 new EventListener() {
