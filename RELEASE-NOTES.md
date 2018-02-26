@@ -50,6 +50,32 @@
 
 ### 最新版本
 
+- [**0.1.0.3**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.3-bin.zip)
+
+  > 沙箱容器"脊柱"版本发布，简化API和module编写复杂度
+
+  - **功能特性**
+
+     1. 强化匹配过滤器
+     1. 链式API的EventWatchBuilder
+     1. 支持子类、实现类匹配
+     1. 新增`sandbox-module-starter`模块方便模块开发
+
+  - **不兼容声明**
+
+     无
+
+  - **API**
+
+     |GROUP-ID|ARTIFACT-ID|VERSION|
+     |---|---|---|
+     |com.alibaba.jvm.sandbox|sandbox-api|1.0.11|
+     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.11|
+     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.11|
+     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.11|
+
+### 历史版本
+
 - [**0.1.0.2**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.2-bin.zip)
 
   > 沙箱容器大版本号升级，支持单JVM多命名空间部署功能
@@ -84,8 +110,6 @@
      |com.alibaba.jvm.sandbox|sandbox-api|1.0.9|
      |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.2|
      |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.1|
-
-### 历史版本
 
 - [**0.0.1.c**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.0.1.c-bin.zip)
 
