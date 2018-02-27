@@ -50,7 +50,7 @@
 
 ### 最新版本
 
-- [**0.1.0.3**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.3-bin.zip)
+- [**0.1.0.4**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.4-bin.zip)
 
   > 沙箱容器"脊柱"版本发布，简化API和module编写复杂度
 
@@ -69,10 +69,10 @@
 
      |GROUP-ID|ARTIFACT-ID|VERSION|
      |---|---|---|
-     |com.alibaba.jvm.sandbox|sandbox-api|1.0.11|
-     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.11|
-     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.11|
-     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.11|
+     |com.alibaba.jvm.sandbox|sandbox-api|1.0.13|
+     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.13|
+     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.13|
+     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.13|
 
 ### 历史版本
 
