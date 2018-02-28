@@ -17,9 +17,9 @@ JVM-SANDBOX是一个强大的AOP框架，既然是强大的，那我们就得用
 
 ```xml
 <parent>
-	<groupId>com.alibaba.jvm.sandbox</groupId>
-	<artifactId>sandbox-module-starter</artifactId>
-	<version>1.0.14</version>
+    <groupId>com.alibaba.jvm.sandbox</groupId>
+    <artifactId>sandbox-module-starter</artifactId>
+    <version>1.0.14</version>
 </parent>
 ```
 
