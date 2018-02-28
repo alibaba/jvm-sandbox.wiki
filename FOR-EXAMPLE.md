@@ -71,10 +71,10 @@ JVM-SANDBOX的模块要求符合SPI规范，即
 
 1. **必须实现`com.alibaba.jvm.sandbox.api.Module`接口**
 1. **必须拥有无参构造函数**
-1. **必须配置`META-INFO/services/`**   
+1. **必须配置`META-INF/services/`**   
    > 实战中，大家都被Spring折腾习惯了，所以很多人其实并不熟悉JSR的SPI规范。导致很多卡在入门的第一步。
  
-   > 从`1.0.14`版本开始，你将不需要配置`META-INFO/services/`了，只需要给你的module加上注解即可
+   > 从`1.0.14`版本开始，你将不需要配置`META-INF/services/`了，只需要给你的module加上注解即可
      
    > ```java
    > @MetaInfServices(Module.class)
