@@ -50,7 +50,7 @@
 
 ### 最新版本
 
-- [**0.1.0.5**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.5-bin.zip)
+- [**0.1.0.6**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.6-bin.zip)
 
   > 沙箱容器"脊柱"版本发布，简化API和module编写复杂度
 
@@ -63,6 +63,7 @@
      1. 兼容老版本内部类匹配问题
      1. 修复方法匹配的严重问题，忘记匹配方法名
      1. 修复方法匹配的严重问题，匹配参数列表时用了Set，导致方法中有参数类型相同的被压缩，从而得到一个错误的参数列表
+     1. 修复SANDBOX容器热升级不生效的问题
 
   - **不兼容声明**
 
