@@ -1,4 +1,5 @@
-# FOR EXAMPLE
+## ![BANNER](./img/BANNER.png)
+> FOR EXAMPLE，让我们来快速开始写一个MODULE
 
 ## 开始编写一个MODULE
 
