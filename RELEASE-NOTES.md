@@ -50,7 +50,7 @@
 
 ### 最新版本
 
-- [**0.1.0.6**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.6-bin.zip)
+- [**0.1.0.7**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.7-bin.zip)
 
   > 沙箱容器"脊柱"版本发布，简化API和module编写复杂度
 
@@ -64,19 +64,21 @@
      1. 修复方法匹配的严重问题，忘记匹配方法名
      1. 修复方法匹配的严重问题，匹配参数列表时用了Set，导致方法中有参数类型相同的被压缩，从而得到一个错误的参数列表
      1. 修复SANDBOX容器热升级不生效的问题
+     1. 修复问题 #63 #67 #68 #69
 
   - **不兼容声明**
 
-     无
+     0.1.0.6（含）之前的版本，因为容器的热升级逻辑有问题，所以无法正确卸载。所以无法兼容0.1.0.6（含）之前的版本的容器热升级。
+     > 容器热升级特指：JVM-SANDBOX容器版本在不重启目标JVM情况下进行新版本加载！
 
   - **API**
 
      |GROUP-ID|ARTIFACT-ID|VERSION|
      |---|---|---|
-     |com.alibaba.jvm.sandbox|sandbox-api|1.0.14|
-     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.14|
-     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.14|
-     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.14|
+     |com.alibaba.jvm.sandbox|sandbox-api|1.0.15|
+     |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.15|
+     |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.15|
+     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.15|
 
 ### 历史版本
 
