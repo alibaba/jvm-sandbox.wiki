@@ -2,13 +2,10 @@
 
 ### 版本号声明
 
-**`主版本`**.**`大版本`**.**`小版本`**.**`漏洞修复`**
-
-- **主版本**  
-  这个版本更新说明程序架构体系进行了重大升级
+**`大版本`**.**`小版本`**.**`漏洞修复`**
 
 - **大版本**  
-  程序的架构设计进行重大改造，但不影响用户对这款软件的定位
+  程序的架构设计进行重大升级或重大改造
 
 - **小版本**  
   增加新的命令和功能
@@ -39,16 +36,49 @@
   - **不承诺**：默认可以当成兼容处理，如若升级时出现无法向下兼容的点会在升级文档中给出
   - **兼容**：君子一诺，驷马难追！
 
-  ||主版本|大版本|小版本|修复版本|
+  ||大版本|小版本|修复版本|
   |---|:---:|:---:|:---:|:---:|
-  |**API兼容性-编译**|不承诺|兼容|兼容|兼容|
-  |**API兼容性-功能**|不承诺|不承诺|兼容|兼容|
-  |**容器热升级兼容性**|不兼容|不承诺|兼容|兼容|
-  |**C/S兼容性**|不兼容|不承诺|不承诺|兼容|
-  |**命令兼容性**|不兼容|不承诺|不承诺|兼容|
+  |**API兼容性-编译**|兼容|兼容|兼容|
+  |**API兼容性-功能**|不承诺|兼容|兼容|
+  |**容器热升级兼容性**|不承诺|兼容|兼容|
+  |**命令兼容性**|不承诺|不承诺|兼容|
 
 
 ### 最新版本
+
+- **1.0.16** [二进制包下载](https://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-1.0.16-bin.zip)
+
+  - **功能特性**
+
+    1. JVM-SANDBOX的容器版本和API版本保持一致的版本号，规避用户识别容器对API兼容性的困难，同时去掉主版本号的概念。
+    1. 新增流程控制：可以通过流程控制来实现主动忽略掉某一个过程后续所有事件
+       - ProcessController.noneImmediately()
+       - ProcessController.noneImmediatelyWithIgnoreProcessEvent()
+       - ProcessController.throwsImmediatelyWithIgnoreProcessEvent()
+       - ProcessController.returnImmediatelyWithIgnoreProcessEvent()
+    1. 修复agent启动时会匹配到ModuleClassLoader类并进行增强的BUG
+    1. 修复agent启动慢的问题
+    1. 修复sandbox.properties当出现两行相同KEY配置时，以第一次出现的配置为准的BUG，现以最后一次出现的KEY为准，更符合配置人的习惯
+    1. 调整sandbox-logback.xml的配置，符合当前版本的logback
+    1. 修复当前JVM-SANDBOX容器无法跑在JDK6上的BUG，jetty8在v20120308版本之前才能跑在JDK6上
+    1. 修复SandboxClassLoader查找资源会找到AppClassLoader的问题 #14 #85
+    1. 修复卸载JVM-SANDBOX容器的时候，引发空指针的问题
+    1. 修复“通过-I -P指定host和端口不生效”的问题 #87
+    1. 修复module使用`sandbox-module-starter`完成工程搭建时会让工程使用到错误的slf4j库版本的问题
+
+  - **不兼容声明**
+
+    无！
+
+  - **API**
+
+     |GROUP-ID|ARTIFACT-ID|VERSION|
+     |---|---|---|
+     |com.alibaba.jvm.sandbox|sandbox-api|1.0.16|
+     |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.16|
+
+
+### 历史版本
 
 - [**0.1.0.7**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.7-bin.zip)
 
@@ -82,8 +112,6 @@
      |com.alibaba.jvm.sandbox|sandbox-common-api|1.0.15|
      |com.alibaba.jvm.sandbox|sandbox-provider-api|1.0.15|
      |com.alibaba.jvm.sandbox|sandbox-module-starter|1.0.15|
-
-### 历史版本
 
 - [**0.1.0.2**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-0.1.0.2-bin.zip)
 

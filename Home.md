@@ -176,6 +176,8 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 
 ### [模块开发手册](./MODULE-DEVELOPER-GUIDE)
 
+- [FOR EXAMPLE](./FOR-EXAMPLE)
+
 ### [发布日志](./RELEASE-NOTES)
 
 ### 常见问题
