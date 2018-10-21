@@ -42,3 +42,9 @@
   |**API兼容性-功能**|不承诺|兼容|兼容|
   |**容器热升级兼容性**|不承诺|兼容|兼容|
   |**命令兼容性**|不承诺|不承诺|兼容|
+
+
+### 发布日志
+
+- **[最新版本链接](https://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip)**
+- **[所有发布版本](https://github.com/alibaba/jvm-sandbox/releases)**
