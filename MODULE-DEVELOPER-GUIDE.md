@@ -1,8 +1,8 @@
 ## JVM-SANDBOX模块研发手册
 
-### 一个钟，一个能报时的钟，一个损坏了的钟
+#### 一个损坏了的钟
 
-我们定义了一个抽象类的钟，期望可以实现每隔一定的时间进行报时。
+我们定义了一个钟，期望可以实现每隔一定的时间进行报时。
 
 ```java
 package com.taobao.demo;
@@ -10,25 +10,17 @@ package com.taobao.demo;
 /**
  * 报时的钟
  */
-public abstract class Clock {
-
-    /**
-     * 状态检查
-     */
-    abstract void checkState();
+public class Clock {
 
     // 日期格式化
     private final java.text.SimpleDateFormat clockDateFormat
             = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     /**
-     * 格式化日期对象为字符串
-     *
-     * @param date 日期对象
-     * @return 日期格式化输出
+     * 状态检查
      */
-    final String formatDate(java.util.Date date) {
-        return clockDateFormat.format(date);
+    final void checkState() {
+        throw new IllegalStateException("STATE ERROR!");
     }
 
     /**
@@ -47,15 +39,8 @@ public abstract class Clock {
      */
     final String report() {
         checkState();
-        return formatDate(nowDate());
+        return clockDateFormat.format(nowDate());
     }
-
-    /**
-     * 延时一定的时间
-     *
-     * @throws InterruptedException 中断
-     */
-    abstract void delay() throws InterruptedException;
 
     /**
      * 循环播报时间
@@ -67,366 +52,242 @@ public abstract class Clock {
             } catch (Throwable cause) {
                 cause.printStackTrace();
             }
-            delay();
+            Thread.sleep(1000);
         }
+    }
+
+    public static void main(String... args) throws InterruptedException {
+        new Clock().loopReport();
     }
 
 }
 ```
 
-这个钟有两个实现类，
+- **运行代码**
 
-- 一个是正常的实现
+  很明显，这个钟的实现有问题，运行起来没有正确的报时，但却一直在报异常！
 
-  ```java
-    /**
-     * 一个正常的钟实现
-     */
-    static class NormalClock extends Clock {
-
-        @Override
-        void checkState() {
-            return;
-        }
-
-        @Override
-        void delay() throws InterruptedException {
-            Thread.sleep(1000L);
-        }
-
-    }
+  ```shell
+  java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Clock.java:44)
+       at com.taobao.demo.Clock.main(Clock.java:53)
+  java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Clock.java:44)
+       at com.taobao.demo.Clock.main(Clock.java:53)
+  java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Clock.java:44)
+       at com.taobao.demo.Clock.main(Clock.java:53)
   ```
 
-  运行起来能每隔一秒进行一次报时
-  
-  ```
-  2017-02-27 14:48:58
-  2017-02-27 14:48:59
-  2017-02-27 14:49:00
-  2017-02-27 14:49:01
-  2017-02-27 14:49:02
-  ```
+- **问题分析**
 
-- 一个是损坏的钟实现
+  问题出在了 **checkState()** 方法上，这个方法中抛出了异常。接下来我们通过构建一个沙箱模块作为例子，修复这个损坏的钟！
 
-  ```java
-    /**
-     * 一个损坏的钟实现
-     */
-    static class BrokenClock extends Clock {
+- **解决方案**
 
-        @Override
-        void checkState() {
-            throw new IllegalStateException();
-        }
-
-        @Override
-        void delay() throws InterruptedException {
-            Thread.sleep(10000L);
-        }
-
-    }
-  ```
-  
-  运行起来后每隔十秒报时的时候就会报错
-
-  ```
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:77)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:50)
-        at Clock.main(Clock.java:94)
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:77)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:50)
-        at Clock.main(Clock.java:94)
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:77)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:50)
-        at Clock.main(Clock.java:94)
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:77)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:50)
-        at Clock.main(Clock.java:94)
-  ```
-  
-### 修复损坏的钟
-
-很明显，正常工作的钟才是我们希望的实现，但目前我们手头上运行的恰恰是一个损坏的钟。接下来我们通过修复这个损坏的钟来描述如何通过构建一个沙箱模块来修复这个损坏的钟，并介绍模块是如何进行工作的。
-
-#### 问题定位
-
-问题出在了`BrokenClock`的两个地方
-
-1. `checkState()`方法的实现中抛出了一个异常
-2. `delay()`方法中延时了10秒，似乎编写代码的时候不小心多敲了一个0
+  如果能直接修改 **checkState()** 方法的执行逻辑，让其不再抛异常，而是直接返回，那么一切就迎刃而解。但如何在不修改目标代码、不重启目标应用的情况下实现这个功能呢？
 
 
 #### 创建一个Java工程`clock-tinker`
 
-1. 假设用的是MAVEN，添加沙箱模块二方库的依赖
+- 假设用的是MAVEN，这里通过将**parent**指向**sandbox-module-starter**来简化我们的配置工作
 
-    ```xml
-    <!-- 
-         沙箱模块的API定义二方包
-         这个二方包可以被声明为provided
-    -->
-    <dependency>
+  ```xml
+  <parent>
         <groupId>com.alibaba.jvm.sandbox</groupId>
-        <artifactId>sandbox-api</artifactId>
-        <version>1.0.9</version>
-        <scope>provided</scope>
-    </dependency>
+        <artifactId>sandbox-module-starter</artifactId>
+        <version>1.0.16</version>
+  </parent> 
+  ```
 
-    <!-- 
-         javax.servlet的三方包
-         在沙箱模块中需要用到HttpServletReuqest和HttpServletResponse
-         整个沙箱模块被放置在Servlet容器中完成加载
-    -->
-    <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>javax.servlet-api</artifactId>
-        <version>3.0.1</version>
-        <scope>provided</scope>
-    </dependency>
-    ```
+- 编写模块代码
 
-#### 编写模块代码
+  ```java
 
-```java
-/**
- * 修复损坏的钟模块
- */
-@Information(id = "broken-clock-tinker")
-public class BrokenClockTinkerModule implements Module {
+  package com.alibaba.jvm.sandbox.demo;
 
-    @Resource
-    private ModuleEventWatcher moduleEventWatcher;
+  import com.alibaba.jvm.sandbox.api.Information;
+  import com.alibaba.jvm.sandbox.api.Module;
+  import com.alibaba.jvm.sandbox.api.ProcessController;
+  import com.alibaba.jvm.sandbox.api.http.Http;
+  import com.alibaba.jvm.sandbox.api.listener.ext.Advice;
+  import com.alibaba.jvm.sandbox.api.listener.ext.AdviceListener;
+  import com.alibaba.jvm.sandbox.api.listener.ext.EventWatchBuilder;
+  import com.alibaba.jvm.sandbox.api.resource.ModuleEventWatcher;
+  import org.kohsuke.MetaInfServices;
 
-    @Http("/repairCheckState")
-    public void repairCheckState() {
+  import javax.annotation.Resource;
 
-        moduleEventWatcher.watch(
+  @MetaInfServices(Module.class)
+  @Information(id = "broken-clock-tinker")
+  public class BrokenClockTinkerModule implements Module {
 
-                // 匹配到Clock$BrokenClock#checkState()
-                new NameRegexFilter("com\\.taobao\\.demo\\.Clock\\$BrokenClock", "checkState"),
+      @Resource
+      private ModuleEventWatcher moduleEventWatcher;
 
-                // 监听THROWS事件并且改变原有方法抛出异常为正常返回
-                new EventListener() {
-                    @Override
-                    public void onEvent(Event event) throws Throwable {
-                        // 立即返回
-                        ProcessControlException.throwReturnImmediately(null);
-                    }
-                },
+      @Http("/repairCheckState")
+      public void repairCheckState() {
 
-                // 指定监听的事件为抛出异常
-                Event.Type.THROWS
-        );
+          new EventWatchBuilder(moduleEventWatcher)
+                  .onClass("com.taobao.demo.Clock")
+                  .onBehavior("checkState")
+                  .onWatch(new AdviceListener() {
+                      @Override
+                      protected void afterThrowing(Advice advice) throws Throwable {
+                          ProcessController.returnImmediately(null);
+                      }
+                  });
 
-    }
+      }
+    
+  }
+  ```
 
-}
-```
-
-#### 根据SPI规范注册
-
-1. 创建`META-INF/services/com.alibaba.jvm.sandbox.api.Module`文件
-2. 往文件内容中将之前的模块注入进来
-
-     ```
-     com.github.ompc.demo.jvm.sandbox.clocktinker.BrokenClockTinkerModule
-     ```
      
-#### 编译部署`clock-tinker`模块
-
-1. 推荐将所有依赖的二方包和三方包都打入到一个JAR文件中，需要在`pom.xml`中增加配置
-
-    ```xml
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-assembly-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>attached</goal>
-                        </goals>
-                        <phase>package</phase>
-                        <configuration>
-                            <descriptorRefs>
-                                <descriptorRef>jar-with-dependencies</descriptorRef>
-                            </descriptorRefs>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
-    ```
+- 编译部署`clock-tinker`模块
     
-1. 运行命令完成打包
+  1. 运行命令完成打包
 
-    ```
-    mvn clean package
-    ```
+     ```
+     mvn clean package
+     ```
     
-1. 将打好的包复制到用户模块目录下
+  1. 将打好的包复制到用户模块目录下
 
-    ```
-    cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-module/
-    ```
+     ```
+     cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-module/
+     ```
     
-1. 启动沙箱
 
-    ```
-    # 尚未启动执行：
-    ./sandbox.sh -p 64229
-    
-    # 已经启动执行强制刷新：
-    ./sandbox.sh -p 64229 -F
-
-    module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
-    info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
-    broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
-    ```
-    
-    可以看到`broken-clock-tinker`模块已经正确被沙箱所加载
-    
-1. 激活修复checkState()方法
-
-    ```
-    ./sandbox.sh -p 64229 -d 'broken-clock-tinker/repairCheckState'
-    ```
-    
-    过一会，你就会发现原本一直抛异常的钟已经开始在刷新时间了
-    
-    ```
-    java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:89)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:57)
-        at Clock.main(Clock.java:111)
-    java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:89)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:57)
-        at Clock.main(Clock.java:111)
-    2017-02-27 21:34:44
-    2017-02-27 21:34:54
-    2017-02-27 21:35:04
-    2017-02-27 21:35:14
-    2017-02-27 21:35:24
-    2017-02-27 21:35:34
-    2017-02-27 21:35:44
-    2017-02-27 21:35:54
-    2017-02-27 21:36:04
-    2017-02-27 21:36:14
-    ```
-    
-#### 修复错误的delay()方法
-
-在`BrokenClock`类的`delay()`方法实现中，错误的延时了10秒，这里需要在方法体执行之前就得立即进行返回，从而可以避免方法体的执行导致延时10秒。
-
-```java
-@Http("/repairDelay")
-public void repairDelay() {
-
-    moduleEventWatcher.watch(
-
-            // 匹配到Clock$BrokenClock#checkState()
-            new NameRegexFilter("com\\.taobao\\.demo\\.Clock\\$BrokenClock", "delay"),
-
-            // 监听THROWS事件并且改变原有方法抛出异常为正常返回
-            new EventListener() {
-                @Override
-                public void onEvent(Event event) throws Throwable {
-
-                    // 在这里延时1s
-                    Thread.sleep(1000L);
-
-                    // 然后立即返回，因为监听的是BEFORE事件，所以此时立即返回，方法体将不会被执行
-                    ProcessControlException.throwReturnImmediately(null);
-                }
-            },
-
-            // 指定监听的事件为方法执行前
-            Event.Type.BEFORE
-
-    );
-
-}
-```
-
-继续打包、部署，这次替换模块之后，我们执行模块热部署替换
-
-```
-./sandbox.sh -p 64229 -f
-module flush finished, total=3;
-```
-
-模块刷新的时候首先会冻结原有模块，并清理删除原有的插桩代码。所以在模块刷新完成之后我们看到之前被修好的`checkState()`方法又发作了
-
-```
-2017-02-27 21:45:54
-2017-02-27 21:46:04
-2017-02-27 21:46:14
-2017-02-27 21:46:24
-2017-02-27 21:46:34
-java.lang.IllegalStateException
-    at Clock$BrokenClock.checkState(Clock.java:89)
-    at Clock.report(Clock.java:40)
-    at Clock.loopReport(Clock.java:57)
-    at Clock.main(Clock.java:111)
-java.lang.IllegalStateException
-    at Clock$BrokenClock.checkState(Clock.java:89)
-    at Clock.report(Clock.java:40)
-    at Clock.loopReport(Clock.java:57)
-    at Clock.main(Clock.java:111)
-```
-
-没关系，我们继续完成修复工作
-
-- 执行修复命令
-
-  ```
-  # 修复checkState()方法
-  ./sandbox.sh -p 64229 -d 'broken-clock-tinker/repairCheckState'
-
-  # 修复delay()方法
-  ./sandbox.sh -p 64229 -d 'broken-clock-tinker/repairDelay'
-  ```
+  1. 下载并安装最新版本沙箱：
   
-- 最终问题修复
+     - 下载地址：https://ompc.oss.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip
 
+     - 执行安装
+
+       ```shell
+       unzip sandbox-stable-bin.zip
+       cd sandbox
+       ```
+
+  
+  1. 启动沙箱
+
+     > 假设目标进程号：64229
+
+     - 沙箱启动成功
+
+       ```shell
+       ./sandbox.sh -p 64229
+                          NAMESPACE : default
+                            VERSION : 1.1.0-SNAPSHOT
+                               MODE : ATTACH
+                        SERVER_ADDR : 0.0.0.0
+                        SERVER_PORT : 56854
+                     UNSAFE_SUPPORT : ENABLE
+                       SANDBOX_HOME : /Users/vlinux/opt/sandbox
+                  SYSTEM_MODULE_LIB : /Users/vlinux/opt/sandbox/module
+                    USER_MODULE_LIB : ~/.sandbox-module;
+                SYSTEM_PROVIDER_LIB : /Users/vlinux/opt/sandbox/provider
+                 EVENT_POOL_SUPPORT : ENABLE
+        EVENT_POOL_PER_KEY_IDLE_MIN : 50
+        EVENT_POOL_PER_KEY_IDLE_MAX : 100
+       EVENT_POOL_PER_KEY_TOTAL_MAX : 2000
+                   EVENT_POOL_TOTAL : 6000
+       ```
+
+     - 核对沙箱加载模块
+
+       ```shell
+       ./sandbox.sh -p 64229 -l
+       broken-clock-tinker 	ACTIVE  	LOADED  	1    	1    	UNKNOW_VERSION 	UNKNOW_AUTHOR
+       module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.1          	luanjia@taobao.com
+       control             	ACTIVE  	LOADED  	0    	0    	0.0.1          	luanjia@taobao.com
+       info                	ACTIVE  	LOADED  	0    	0    	0.0.3          	luanjia@taobao.com
+       total=4
+       ```  
+    
+       可以看到**broken-clock-tinker**模块已经正确被沙箱所加载
+    
+#### 修复checkState()方法
+
+接下来就是重头戏，如何在不影响目标应用的情况下，无声无息的修复这个故障！
+
+> 触发**broken-clock-tinker**模块的**repairCheckState()**，让修复逻辑生效！
+
+- 执行命令
+
+  ```shell
+  ./sandbox.sh -p 64229 -d 'broken-clock-tinker/repairCheckState'
   ```
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:89)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:57)
-        at Clock.main(Clock.java:111)
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:89)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:57)
-        at Clock.main(Clock.java:111)
-  java.lang.IllegalStateException
-        at Clock$BrokenClock.checkState(Clock.java:89)
-        at Clock.report(Clock.java:40)
-        at Clock.loopReport(Clock.java:57)
-        at Clock.main(Clock.java:111)
-  2017-02-27 21:51:24
-  2017-02-27 21:51:34
-  2017-02-27 21:51:35
-  2017-02-27 21:51:36
-  2017-02-27 21:51:37
-  2017-02-27 21:51:38
-  2017-02-27 21:51:39
-  ```  
+
+- 问题修复
+
+  过一会，模块生效完成，你就会发现原本一直抛异常的钟已经开始在刷新时间了，
+
+  ```shell
+  java.lang.IllegalStateException: STATE ERROR!
+      at com.taobao.demo.Clock.checkState(Clock.java:16)
+      at com.taobao.demo.Clock.report(Clock.java:34)
+      at com.taobao.demo.Clock.loopReport(Clock.java:44)
+      at com.taobao.demo.Clock.main(Clock.java:53)
+  java.lang.IllegalStateException: STATE ERROR!
+      at com.taobao.demo.Clock.checkState(Clock.java:16)
+      at com.taobao.demo.Clock.report(Clock.java:34)
+      at com.taobao.demo.Clock.loopReport(Clock.java:44)
+      at com.taobao.demo.Clock.main(Clock.java:53)
+  java.lang.IllegalStateException: STATE ERROR!
+      at com.taobao.demo.Clock.checkState(Clock.java:16)
+      at com.taobao.demo.Clock.report(Clock.java:34)
+      at com.taobao.demo.Clock.loopReport(Clock.java:44)
+      at com.taobao.demo.Clock.main(Clock.java:53)      
+  2018-10-23 22:31:39
+  2018-10-23 22:31:40
+  2018-10-23 22:31:41
+  2018-10-23 22:31:42
+  2018-10-23 22:31:43
+  2018-10-23 22:31:44
+  ```
+
+ #### 恢复被修复的check()方法
+
+ 当你卸载掉JVM-SANDBOX时候，你就会发现原本已经被修复好的钟，又开始继续报错了。原因是原来通过**clock-tinker**模块修复的**checkState()**方法随着沙箱的卸载又恢复成原来错误的代码流程。
+
+ - 执行命令：从目标应用(64229)上卸载JVM-SANDBOX
+
+   ```shell
+   ./sandbox.sh -p 64229 -d
+   jvm-sandbox[default] shutdown finished.
+   ```
+
+ - 故障继续
+
+   ```shell
+   2018-10-23 23:44:10
+   2018-10-23 23:44:11
+   2018-10-23 23:44:12
+   java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Unknown Source)
+       at com.taobao.demo.Clock.main(Unknown Source)
+   java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Unknown Source)
+       at com.taobao.demo.Clock.main(Unknown Source)
+   java.lang.IllegalStateException: STATE ERROR!
+       at com.taobao.demo.Clock.checkState(Clock.java:16)
+       at com.taobao.demo.Clock.report(Clock.java:34)
+       at com.taobao.demo.Clock.loopReport(Unknown Source)
+       at com.taobao.demo.Clock.main(Unknown Source)
+   ```
 
 ### 如何调试模块
 
@@ -434,10 +295,8 @@ java.lang.IllegalStateException
 
 ### 小结
 
-在这个教程中给大家演示了如何利用沙箱的模块改变了原有方法的执行流程，这里涉及到了沙箱最核心的类`ModuleEventWatcher`，这个类的实现可以通过`@Resource`注释注入进来。
+在这个教程中给大家演示了如何利用沙箱的模块改变了原有方法的执行流程，这里涉及到了沙箱最核心的类**ModuleEventWatcher**，这个类的实现可以通过`@Resource`注释注入进来。
 
-- 通过在`BEFORE`事件环节的改变流程，可以规避掉原有方法体的执行，从而绕开了`delay()`方法实现的延时10秒这一尴尬的事情。
-
-- 通过在`THROWS`事件环节的改变流程，可以让原本应该抛出异常的`checkState()`方法转变为抛出返回值。
+- 通过在`THROWS`事件环节的改变流程，可以让原本应该抛出异常的`checkState()`方法转变为正常返回值。
 
 你甚至可以窥探、篡改入参、返回值、抛出的异常等等，这些都将可以通过沙箱模块来实现。沙箱模块还能帮你实现很多有意思的功能，期待你的想象。
