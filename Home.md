@@ -176,7 +176,7 @@ ___JVM沙箱还能帮助你做很多很多，取决于你的脑洞有多大了__
 
 ### [安装与配置](./INSTALL-and-CONFIG)
 
-### [编写第一个模块](./FIRST-MODULE-EXAMPLE)
+### [编写第一个模块](./FIRST-MODULE)
 
 ### [发布日志](./RELEASE-NOTES)
 
