@@ -119,7 +119,7 @@ package com.alibaba.jvm.sandbox.demo;
 import com.alibaba.jvm.sandbox.api.Information;
 import com.alibaba.jvm.sandbox.api.Module;
 import com.alibaba.jvm.sandbox.api.ProcessController;
-import com.alibaba.jvm.sandbox.api.http.Http;
+import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.listener.ext.Advice;
 import com.alibaba.jvm.sandbox.api.listener.ext.AdviceListener;
 import com.alibaba.jvm.sandbox.api.listener.ext.EventWatchBuilder;
@@ -135,7 +135,7 @@ public class BrokenClockTinkerModule implements Module {
     @Resource
     private ModuleEventWatcher moduleEventWatcher;
 
-    @Http("/repairCheckState")
+    @Command("/repairCheckState")
     public void repairCheckState() {
 
         new EventWatchBuilder(moduleEventWatcher)
