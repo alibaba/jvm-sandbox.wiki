@@ -135,7 +135,7 @@ public class BrokenClockTinkerModule implements Module {
     @Resource
     private ModuleEventWatcher moduleEventWatcher;
 
-    @Command("/repairCheckState")
+    @Command("repairCheckState")
     public void repairCheckState() {
 
         new EventWatchBuilder(moduleEventWatcher)
