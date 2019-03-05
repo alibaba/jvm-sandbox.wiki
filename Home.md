@@ -17,7 +17,7 @@
 - [沙箱事件介绍](./EVENT-INTRODUCE)
 - [模块工程介绍](./MODULE-LIFECYCLE)
 - [模块编写初级](./FIRST-MODULE)：修复一个损坏的“钟”
-- [模块编写中级](./DEBUGTRACE)：无敌破坏王
+- [模块编写中级](./DEBUG-TRACE)：无敌破坏王
 - API说明
   - [Module](#未完待续)
   - [EventListener](#未完待续)
