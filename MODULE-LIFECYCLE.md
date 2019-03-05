@@ -1,3 +1,4 @@
+![BANNER](./img/BANNER.png)
 ## 模块工程介绍
 
 ### 模块生命周期
