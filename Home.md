@@ -8,9 +8,10 @@
 
 ## 使用者
 
-- [安装沙箱](./INSTALL)
-- [配置沙箱](./CONFIG)
-- [常见问题](./Q&A)
+- [安装沙箱](./USER/INSTALL)
+- [配置沙箱](./USER/CONFIG)
+- [快速开始](./USER/QUICK-START)
+- [常见问题](./USER/Q&A)
 
 ## 模块研发者
 
