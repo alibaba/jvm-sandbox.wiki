@@ -45,4 +45,4 @@
 
 JVM沙箱偏向于底层产品，受众面比较窄，问题反馈沟通很可能会因为各种原因造成不及时。所以我们建立了一个钉钉小群，方便大家在这里进行沟通。
 
-![钉钉群名片](./img/dingding_card.png)
+<img src="./img/dingding_card.png" style="width:70%; height:70%" alt="钉钉群名片"/>
