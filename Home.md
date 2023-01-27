@@ -31,7 +31,7 @@
 
 ## 沙箱研发者
 
-- [编译沙箱工程](./SDEV-COMPILE-PROJECT.md)
+- [编译沙箱工程](./SDEV-COMPILE-PROJECT)
 - 编写测试用例
 - 提交你的第一个PR
 - 沙箱核心工作原理
