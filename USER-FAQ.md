@@ -44,6 +44,10 @@
 
     解锁诊断模式，参数启用后将会解锁一系列参数用于JVM研发者的内部诊断。其中就包括我们接下来马上要用的`DisableIntrinsic`
 
+  - **-XX:CompileCommand=dontinline,<CLASS-NAME::METHOD-NAME>(,...)**
+
+    关闭C1对指定函数的inline优化
+
   - **-XX:DisableIntrinsic=[INTRINSIC-ID]**
 
     禁用固有函数，每一个固有函数都有自己全局唯一ID，被定义在[vmIntrinsics.hpp](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/classfile/vmIntrinsics.hpp)文件中，你需要根据实际增强的类和方法找到对应的`INTRINSIC-ID`
@@ -57,7 +61,9 @@
   此时你可以在目标JVM启动参数中增加以下参数，即可解决问题
 
   ```shell
-  -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_currentTimeMillis
+  -XX:+UnlockDiagnosticVMOptions
+  -XX:CompileCommand=dontinline,java.lang.System::currentTimeMillis
+  -XX:DisableIntrinsic=_currentTimeMillis
   ```
 
   
