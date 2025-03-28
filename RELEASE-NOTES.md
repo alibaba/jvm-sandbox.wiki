@@ -51,5 +51,5 @@
 
 ### 发布日志
 
-- **[最新版本链接](https://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip)**
+- **[最新版本链接](https://github.com/alibaba/jvm-sandbox/wiki/upload/sandbox-stable-bin.zip)**
 - **[所有发布版本](https://github.com/alibaba/jvm-sandbox/releases)**

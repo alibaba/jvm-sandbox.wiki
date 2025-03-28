@@ -7,14 +7,14 @@
 2. Linux／UNIX／MacOS；暂不支持Windows，主要是一些脚本需要改造
 
 ### 本地安装
-1. 首先需要[**下载**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip)最新稳定版本
+1. 首先需要[**下载**](https://github.com/alibaba/jvm-sandbox/wiki/upload/sandbox-stable-bin.zip)最新稳定版本
 2. 下载完成并解压之后，在sandbox目录下执行安装脚本<span style="color:#9E0000">**./install-local.sh -p /Users/luanjia/pe**</span>，-p指定沙箱的安装目录。如若不指定，默认的安装目录是<span style="color:#9E0000">**${HOME}/.opt**</span>
 
    ```shell
    cd sandbox
    ./install-local.sh
    ```
-1. 成功安装会有以下输出。安装指定安装目录之后，沙箱脚本的工作目录将为你所指定的安装目录。
+3. 成功安装会有以下输出。安装指定安装目录之后，沙箱脚本的工作目录将为你所指定的安装目录。
    
    ```shell
    VERSION=1.2.0

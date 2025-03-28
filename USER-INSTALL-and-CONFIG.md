@@ -15,16 +15,16 @@
   
 ### 脚本安装
 
-1. 首先需要[**下载**](http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip)最新稳定版本
+1. 首先需要[**下载**](https://github.com/alibaba/jvm-sandbox/wiki/upload/sandbox-stable-bin.zip)最新稳定版本
   
-1. 下载完成并解压之后，在sandbox目录下执行安装脚本`./install-local.sh -p $HOME/pe`，-p指定沙箱的安装目录。如若不指定，默认的安装目录是`$HOME/.opt`
+2. 下载完成并解压之后，在sandbox目录下执行安装脚本`./install-local.sh -p $HOME/pe`，-p指定沙箱的安装目录。如若不指定，默认的安装目录是`$HOME/.opt`
 
    ```shell
    cd sandbox
    ./install-local.sh
    ```
      
-1. 成功安装会有以下输出。安装指定安装目录之后，沙箱脚本的工作目录将为你所指定的安装目录。
+3. 成功安装会有以下输出。安装指定安装目录之后，沙箱脚本的工作目录将为你所指定的安装目录。
    
    ```shell
    VERSION=1.2.0

@@ -178,7 +178,7 @@ public class BrokenClockTinkerModule implements Module {
 
 1. 下载并安装最新版本沙箱：
 
-    - 下载地址：https://ompc.oss.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip
+    - 下载地址：https://github.com/alibaba/jvm-sandbox/wiki/upload/sandbox-stable-bin.zip
 
     - 执行安装
 

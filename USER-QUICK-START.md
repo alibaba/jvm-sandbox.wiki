@@ -5,7 +5,7 @@
 
 ```shell
 # 下载最新版本的JVM-SANDBOX
-wget http://ompc.oss-cn-hangzhou.aliyuncs.com/jvm-sandbox/release/sandbox-stable-bin.zip
+wget https://github.com/alibaba/jvm-sandbox/wiki/upload/sandbox-stable-bin.zip
 
 # 解压
 unzip sandbox-stable-bin.zip
